@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서울·경기 재개발·재건축 현황</title>
+<meta name="claude:search" content="서울과 경기도의 재개발, 재건축, 신속통합기획, 모아타운 구역을 지도와 목록으로 찾아보는 화면입니다. 구역 이름으로 검색하고 단계, 지역, 가격으로 고를 수 있습니다. 구역을 누르면 진행 단계, 세대수, 빌라와 아파트 실거래 시세, 출처가 나옵니다. 구역을 네 곳까지 나란히 비교할 수 있습니다. 부동산 정비사업 현황판, 재개발 지도라고도 부릅니다."><link rel="stylesheet" href="app/style.css"></head><body>
+<header><h1>서울·경기 재개발·재건축 현황</h1><p id="asof"></p></header>
+<section id="filters" aria-label="찾기 조건">
+ <input id="q" type="search" placeholder="구역 이름이나 동 이름 (예: 사당15구역, 방배15)" aria-label="구역 이름이나 동 이름">
+ <select id="city" aria-label="지역"></select>
+ <select id="kind" aria-label="사업 종류"></select>
+ <select id="stage" aria-label="진행 단계"></select>
+ <select id="price" aria-label="빌라 대지 3.3㎡당 가격"><option value="">빌라 땅값 전체</option><option value="0-2000">3.3㎡당 2천만원 미만</option><option value="2000-4000">2천만~4천만원</option><option value="4000-6000">4천만~6천만원</option><option value="6000-9999999">6천만원 이상</option></select>
+ <select id="move" aria-label="마지막 진행 기록"><option value="">마지막 기록 전체</option><option value="6">6개월 안에 진행</option><option value="12">1년 안에 진행</option><option value="-36">3년 넘게 기록 없음</option><option value="-60">5년 넘게 기록 없음</option></select>
+ <button id="mine" aria-pressed="false">사당·방배 주변</button><button id="fav" aria-pressed="false">★ 관심 구역</button><button id="cmp" aria-pressed="false">구역 비교</button><button id="reset">조건 지우기</button>
+</section>
+<main>
+ <section id="left">
+  <div id="mapbox"><svg id="map" role="img" aria-label="재개발 구역 지도. 같은 내용을 아래 목록에서도 볼 수 있습니다."></svg>
+   <div id="zoom"><button data-z="1.6" aria-label="지도 확대">+</button><button data-z="0.625" aria-label="지도 축소">−</button><button id="zseoul">서울</button><button id="zall">전체</button></div>
+   <div id="legend"></div><div id="tip" hidden></div></div>
+  <div id="lhead"><b id="cnt" aria-live="polite"></b><span><select id="sort" aria-label="정렬"><option value="late">단계 빠른 순</option><option value="early">초기 단계 순</option><option value="new">최근 변경 순</option><option value="lpa">빌라 땅값 낮은 순</option><option value="lpd">빌라 땅값 높은 순</option><option value="name">이름 순</option><option value="pl">계획 세대 많은 순</option></select> <button id="csv">엑셀용 저장</button><button id="copy">표 복사</button></span></div>
+  <div id="list"></div>
+ </section>
+ <section id="detail" tabindex="-1"></section>
+</main>
+<script src="data/data.js"></script><script src="app/app.js"></script>
+</body></html>
